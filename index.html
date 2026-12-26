@@ -700,5 +700,18 @@
         }
       })();
     </script>
+    <script>
+      // Repassa UTMs da URL para os botoes do checkout (rastreio de origem da venda)
+      (function(){
+        var p=new URLSearchParams(location.search);
+        var keys=['utm_source','utm_medium','utm_campaign','utm_content','src'];
+        var q=[];
+        keys.forEach(function(k){ if(p.get(k)) q.push(k+'='+encodeURIComponent(p.get(k))); });
+        if(!q.length) return;
+        document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){
+          a.href=a.href+(a.href.indexOf('?')>-1?'&':'?')+q.join('&');
+        });
+      })();
+    </script>
   </body>
 </html>
